@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Around Global | China on Your Hands</title>
+    <meta name="description" content="Professional China sourcing, factory verification, and logistics management." />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Custom font setup */
+      @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap');
+      
+      body {
+        font-family: 'Inter', 'Cairo', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* RTL overrides for specific animations if needed, though transform usually handles it */
+
+      /* Custom Animations */
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      
+      @keyframes slideRight {
+        from { transform: scaleX(0); transform-origin: left; }
+        to { transform: scaleX(1); transform-origin: left; }
+      }
+
+      @keyframes slideLeft {
+        from { transform: scaleX(0); transform-origin: right; }
+        to { transform: scaleX(1); transform-origin: right; }
+      }
+
+      @keyframes orbit {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+
+      @keyframes flow {
+        0% { background-position: 0% 50%; }
+        100% { background-position: 100% 50%; }
+      }
+
+      .animate-fade-up {
+        animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      
+      .delay-100 { animation-delay: 100ms; }
+      .delay-200 { animation-delay: 200ms; }
+      .delay-300 { animation-delay: 300ms; }
+
+      /* RTL support for animation origins */
+      [dir="rtl"] .origin-left { transform-origin: right; }
+      [dir="rtl"] .origin-right { transform-origin: left; }
+    </style>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: {
+                DEFAULT: '#1A2C42',
+                dark: '#142233',
+                light: '#253d5a',
+              },
+              gold: {
+                DEFAULT: '#D4A12C',
+                dim: '#b88b26',
+              },
+              coolgray: {
+                DEFAULT: '#E5E5E5',
+                light: '#F5F5F5',
+                dark: '#D0D0D0'
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'Cairo', 'sans-serif'],
+            },
+            animation: {
+              'spin-slow': 'orbit 20s linear infinite',
+              'spin-reverse-slow': 'orbit 25s linear infinite reverse',
+            }
+          }
+        }
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react-router-dom": "https://esm.sh/react-router-dom@6.22.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-white text-navy selection:bg-gold selection:text-white overflow-x-hidden">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
